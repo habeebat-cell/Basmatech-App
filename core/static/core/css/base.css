@@ -1,0 +1,202 @@
+/* =========================================================
+   Electrical Services Platform — Base Styles
+   Fonts: Montserrat (headings) / Roboto (body)
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap');
+
+:root {
+  /* ---- Brand colors ---- */
+  --color-primary: #A30404;      /* buttons, links, CTAs */
+  --color-primary-dark: #590707; /* hover states, emphasis */
+  --color-bg: #FFFFFF;
+  --color-bg-alt: #CDC7BD;       /* section backgrounds for contrast */
+  --color-text: #04090C;
+  --color-text-muted: #736D66;
+
+  /* ---- Status colors (kept separate from brand red) ---- */
+  --status-completed: #2E7D32;
+  --status-pending: #C9922B;
+  --status-scheduled: #C9922B;
+  --status-in-progress: #3A6EA5;
+  --status-urgent: #D2691E;
+  --status-declined: #736D66;
+  --status-cancelled: #736D66;
+
+  /* ---- Type ---- */
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Roboto', sans-serif;
+
+  /* ---- Type scale ---- */
+  --text-xs: 0.8rem;
+  --text-sm: 0.9rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 3rem;
+
+  /* ---- Spacing scale ---- */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+
+  /* ---- Layout ---- */
+  --max-width: 1180px;
+  --radius: 6px;
+}
+
+/* ---- Reset ---- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+h1 { font-size: var(--text-3xl); font-weight: 800; }
+h2 { font-size: var(--text-2xl); }
+h3 { font-size: var(--text-xl); font-weight: 600; }
+h4 { font-size: var(--text-lg); font-weight: 600; }
+
+p {
+  max-width: 65ch;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ---- Layout helpers ---- */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.section {
+  padding: var(--space-xl) 0;
+}
+
+.section-alt {
+  background-color: var(--color-bg-alt);
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--text-base);
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  color: #FFFFFF;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-text);
+  color: #FFFFFF;
+}
+
+/* ---- Status badges ---- */
+.badge {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  color: #FFFFFF;
+}
+
+.badge-pending,
+.badge-scheduled { background-color: var(--status-pending); }
+.badge-in-progress { background-color: var(--status-in-progress); }
+.badge-completed { background-color: var(--status-completed); }
+.badge-urgent { background-color: var(--status-urgent); }
+.badge-declined,
+.badge-cancelled { background-color: var(--status-declined); }
+
+/* ---- Accessibility ---- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  :root {
+    --text-3xl: 2.25rem;
+    --text-2xl: 1.75rem;
+    --text-xl: 1.4rem;
+  }
+  .section {
+    padding: var(--space-lg) 0;
+  }
+}
