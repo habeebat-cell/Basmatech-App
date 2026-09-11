@@ -39,7 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
      'accounts',
     'services',
-    'requests',
+    'service_requests',
     'projects',
     'core',
 ]
