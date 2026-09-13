@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Request Details — Basmatech{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1>Service Request #{{ service_request.id }}</h1>
+        <span class="badge badge-{{ service_request.status }}">{{ service_request.get_status_display }}</span>
+
+        <p><strong>Service:</strong> {{ service_request.service.name }}</p>
+        <p><strong>Description:</strong> {{ service_request.description }}</p>
+        <p><strong>Property Type:</strong> {{ service_request.get_property_type_display }}</p>
+        <p><strong>Address:</strong> {{ service_request.address }}, {{ service_request.area_city }}</p>
+        <p><strong>Urgency:</strong> {{ service_request.get_urgency_display }}</p>
+        <p><strong>Submitted:</strong> {{ service_request.date_created|date:"M d, Y" }}</p>
+        <p><strong>Preferred Appointment:</strong> {{ service_request.preferred_date }} at {{ service_request.preferred_time }}</p>
+
+        {% if service_request.confirmed_date %}
+            <p><strong>Confirmed Appointment:</strong> {{ service_request.confirmed_date }} at {{ service_request.confirmed_time }}</p>
+            {% if service_request.appointment_note %}
+                <p><strong>Appointment Note:</strong> {{ service_request.appointment_note }}</p>
+            {% endif %}
+        {% endif %}
+
+        {% if service_request.status == 'pending' %}
+            <form method="post" action="{% url 'cancel_request' service_request.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-secondary">Cancel Request</button>
+            </form>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

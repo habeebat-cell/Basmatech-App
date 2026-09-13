@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard — Basmatech{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1>Admin Dashboard</h1>
+
+        <div class="card-grid">
+            <div class="service-card"><h3>{{ total_count }}</h3><p>Total Requests</p></div>
+            <div class="service-card"><h3>{{ pending_count }}</h3><p>Pending</p></div>
+            <div class="service-card"><h3>{{ urgent_count }}</h3><p>Urgent</p></div>
+            <div class="service-card"><h3>{{ scheduled_count }}</h3><p>Scheduled</p></div>
+            <div class="service-card"><h3>{{ in_progress_count }}</h3><p>In Progress</p></div>
+            <div class="service-card"><h3>{{ completed_count }}</h3><p>Completed</p></div>
+        </div>
+
+        <form method="get" class="contact-form">
+            <input type="text" name="q" placeholder="Search by customer username" value="{{ request.GET.q }}">
+            <select name="status">
+                <option value="">All Statuses</option>
+                {% for value, label in status_choices %}
+                    <option value="{{ value }}" {% if request.GET.status == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+            <select name="urgency">
+                <option value="">All Urgency</option>
+                <option value="normal" {% if request.GET.urgency == 'normal' %}selected{% endif %}>Normal</option>
+                <option value="urgent" {% if request.GET.urgency == 'urgent' %}selected{% endif %}>Urgent</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Filter</button>
+        </form>
+
+        <h2>Service Requests</h2>
+        {% for req in requests %}
+            <div class="service-card">
+                <h3>{{ req.customer.username }} — {{ req.service.name }}</h3>
+                <span class="badge badge-{{ req.status }}">{{ req.get_status_display }}</span>
+                {% if req.urgency == 'urgent' %}<span class="badge badge-urgent">Urgent</span>{% endif %}
+                <p>Submitted: {{ req.date_created|date:"M d, Y" }}</p>
+                <a href="{% url 'admin_request_detail' req.id %}">Open Request</a>
+            </div>
+        {% empty %}
+            <p>No requests match this filter.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

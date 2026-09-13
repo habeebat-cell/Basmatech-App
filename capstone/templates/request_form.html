@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Request a Service — Basmatech{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1>Request a Service</h1>
+        <form method="post" class="contact-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Submit Request</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}My Dashboard — Basmatech{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1>Welcome, {{ user.username }}</h1>
+
+        <div class="card-grid">
+            <div class="service-card"><h3>{{ total_count }}</h3><p>Total Requests</p></div>
+            <div class="service-card"><h3>{{ active_count }}</h3><p>Active Requests</p></div>
+            <div class="service-card"><h3>{{ pending_count }}</h3><p>Pending</p></div>
+            <div class="service-card"><h3>{{ completed_count }}</h3><p>Completed</p></div>
+        </div>
+
+        <h2>Your Service Requests</h2>
+        {% for req in requests %}
+            <div class="service-card">
+                <h3>{{ req.service.name }}</h3>
+                <span class="badge badge-{{ req.status }}">{{ req.get_status_display }}</span>
+                {% if req.urgency == 'urgent' %}<span class="badge badge-urgent">Urgent</span>{% endif %}
+                <p>Submitted: {{ req.date_created|date:"M d, Y" }}</p>
+                <a href="{% url 'request_detail' req.id %}">View Details</a>
+            </div>
+        {% empty %}
+            <p>You haven't submitted any service requests yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Our Services — Basmatech{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1>Our Services</h1>
+        <div class="card-grid">
+            {% for service in services %}
+                <div class="service-card">
+                    <h3>{{ service.name }}</h3>
+                    <p>{{ service.description }}</p>
+                    <a href="{% url 'request_service' %}" class="btn btn-primary">Request This Service</a>
+                </div>
+            {% empty %}
+                <p>Services are being added soon.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

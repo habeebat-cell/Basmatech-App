@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Request — Basmatech{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1>Service Request #{{ service_request.id }}</h1>
+        <span class="badge badge-{{ service_request.status }}">{{ service_request.get_status_display }}</span>
+        {% if service_request.urgency == 'urgent' %}<span class="badge badge-urgent">Urgent</span>{% endif %}
+
+        <p><strong>Customer:</strong> {{ service_request.customer.username }} ({{ service_request.customer.email }})</p>
+        <p><strong>Service:</strong> {{ service_request.service.name }}</p>
+        <p><strong>Description:</strong> {{ service_request.description }}</p>
+        <p><strong>Property Type:</strong> {{ service_request.get_property_type_display }}</p>
+        <p><strong>Address:</strong> {{ service_request.address }}, {{ service_request.area_city }}</p>
+        <p><strong>Preferred Appointment:</strong> {{ service_request.preferred_date }} at {{ service_request.preferred_time }}</p>
+        <p><strong>Submitted:</strong> {{ service_request.date_created|date:"M d, Y" }}</p>
+
+        <h2>Actions</h2>
+        <div class="hero-actions">
+            <form method="post"><input type="hidden" name="action" value="accept">{% csrf_token %}<button class="btn btn-primary">Accept</button></form>
+            <form method="post"><input type="hidden" name="action" value="decline">{% csrf_token %}<button class="btn btn-secondary">Decline</button></form>
+            <form method="post"><input type="hidden" name="action" value="in_progress">{% csrf_token %}<button class="btn btn-secondary">Mark In Progress</button></form>
+            <form method="post"><input type="hidden" name="action" value="completed">{% csrf_token %}<button class="btn btn-secondary">Mark Completed</button></form>
+        </div>
+
+        <h2>Confirm Appointment</h2>
+        <form method="post" class="contact-form">
+            <input type="hidden" name="action" value="confirm_appointment">
+            {% csrf_token %}
+            {{ appt_form.as_p }}
+            <button type="submit" class="btn btn-primary">Confirm Appointment</button>
+        </form>
+
+        <h2>Admin Note</h2>
+        <form method="post" class="contact-form">
+            <input type="hidden" name="action" value="add_note">
+            {% csrf_token %}
+            <textarea name="admin_note" rows="4">{{ service_request.admin_note }}</textarea>
+            <button type="submit" class="btn btn-primary">Save Note</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
