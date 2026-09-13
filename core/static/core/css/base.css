@@ -163,6 +163,7 @@ ul {
 
 .badge-pending,
 .badge-scheduled { background-color: var(--status-pending); }
+.badge-accepted { background-color: var(--status-in-progress); }
 .badge-in-progress { background-color: var(--status-in-progress); }
 .badge-completed { background-color: var(--status-completed); }
 .badge-urgent { background-color: var(--status-urgent); }
