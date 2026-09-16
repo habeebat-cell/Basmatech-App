@@ -5,26 +5,49 @@
 
 {% block content %}
 
-<section class="hero">
-    <div class="container hero-inner">
-        <h1>Reliable Electrical Services for Homes and Businesses</h1>
-        <p>Professional electrical installations, repairs, maintenance, and troubleshooting delivered with safety and quality in mind.</p>
-        <div class="hero-actions">
-            <a href="{% url 'request_service' %}" class="btn btn-primary">Request a Service</a>
-            <a href="{% url 'contact' %}" class="btn btn-secondary">Contact Us</a>
+<section class="hero-split">
+    <div class="container hero-split-inner">
+        <div>
+            <span class="section-label">Your Trusted Electrical Partner</span>
+            <h1>Reliable Electrical Services for Homes and Businesses</h1>
+            <p>Professional electrical installations, repairs, maintenance, and troubleshooting delivered with safety and quality in mind.</p>
+            <div class="hero-actions">
+                <a href="{% url 'request_service' %}" class="btn btn-primary">Request a Service</a>
+                <a href="{% url 'contact' %}" class="btn btn-secondary">Contact Us</a>
+            </div>
         </div>
+        {% if site_settings.hero_image %}
+            <img src="{{ site_settings.hero_image.url }}" alt="Basmatech electrician at work" style="border-radius: var(--radius); aspect-ratio: 4/3; object-fit: cover;">
+        {% else %}
+            <div class="hero-image-placeholder">[ Photo of electrician at work goes here ]</div>
+        {% endif %}
     </div>
 </section>
 
 <section class="section">
     <div class="container">
-        <h2>Our Services</h2>
+        <div class="section-heading-row">
+            <div>
+                <span class="section-label">Our Services</span>
+                <h2>Electrical Solutions for Every Need</h2>
+                <p>From simple repairs to complex installations, we've got you covered.</p>
+            </div>
+            <a href="{% url 'services' %}" class="view-all-link">View All Services &rarr;</a>
+        </div>
+
         <div class="card-grid">
             {% for service in services %}
                 <div class="service-card">
+                    <span class="icon-circle">
+                        {% if service.icon %}
+                            <img src="{{ service.icon.url }}" alt="{{ service.name }} icon" style="width: 32px; height: 32px; object-fit: contain;">
+                        {% else %}
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+                        {% endif %}
+                    </span>
                     <h3>{{ service.name }}</h3>
-                    <p>{{ service.description|truncatewords:20 }}</p>
-                    <a href="{% url 'services' %}">Learn more</a>
+                    <p>{{ service.description|truncatewords:16 }}</p>
+                    <a href="{% url 'services' %}" class="card-link">Learn More &rarr;</a>
                 </div>
             {% empty %}
                 <p>Services are being added soon.</p>
@@ -35,34 +58,36 @@
 
 <section class="section section-alt">
     <div class="container">
-        <h2>Why Choose Basmatech</h2>
-        <ul class="reasons-list">
-            <li>Professional workmanship</li>
-            <li>Safety-focused service</li>
-            <li>Reliable support</li>
-            <li>Quality electrical solutions</li>
-            <li>Clear communication</li>
-            <li>Customer satisfaction</li>
-        </ul>
-    </div>
-</section>
+        <div style="text-align: center; max-width: 640px; margin: 0 auto var(--space-lg);">
+            <span class="section-label">Why Choose Basmatech</span>
+            <h2>Safety. Quality. Reliability.</h2>
+            <p>We are committed to delivering professional and dependable electrical services, every time.</p>
+        </div>
 
-<section class="section">
-    <div class="container">
-        <h2>How It Works</h2>
-        <ol class="steps-list">
-            <li>Submit a service request.</li>
-            <li>We review your request.</li>
-            <li>We confirm an appointment.</li>
-            <li>The electrical service is completed.</li>
-        </ol>
+        <div class="reasons-grid">
+            {% for reason in reasons %}
+                <div class="reason-card">
+                    <span class="icon-circle">
+                        {% if reason.icon %}
+                            <img src="{{ reason.icon.url }}" alt="{{ reason.title }} icon" style="width: 32px; height: 32px; object-fit: contain;">
+                        {% else %}
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3z"/></svg>
+                        {% endif %}
+                    </span>
+                    <h4>{{ reason.title }}</h4>
+                    <p>{{ reason.description }}</p>
+                </div>
+            {% empty %}
+                <p>Reasons are being added soon.</p>
+            {% endfor %}
+        </div>
     </div>
 </section>
 
 {% if featured_projects %}
-<section class="section section-alt">
+<section class="section">
     <div class="container">
-        <h2>Featured Projects</h2>
+        <h2 style="margin-bottom: var(--space-md);">Featured Projects</h2>
         <div class="card-grid">
             {% for project in featured_projects %}
                 <div class="project-card">

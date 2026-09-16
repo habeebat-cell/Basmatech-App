@@ -12,7 +12,12 @@
 
     <header class="site-header">
         <div class="container nav-inner">
-            <a href="{% url 'home' %}" class="site-logo">Basmatech</a>
+            <a href="{% url 'home' %}" class="site-logo">
+                <span class="site-logo-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+                </span>
+                Basmatech
+            </a>
 
             <nav class="site-nav">
                 <ul>
@@ -21,21 +26,24 @@
                     <li><a href="{% url 'services' %}">Services</a></li>
                     <li><a href="{% url 'projects' %}">Projects</a></li>
                     <li><a href="{% url 'contact' %}">Contact</a></li>
-                    {% if user.is_authenticated %}
-                        <li><a href="{% url 'customer_dashboard' %}">Dashboard</a></li>
-                        <li>
-                            <form method="post" action="{% url 'logout' %}" style="display: inline;">
-                                {% csrf_token %}
-                                <button type="submit" class="link-button">Log out</button>
-                            </form>
-                        </li>
-                    {% else %}
-                        <li><a href="{% url 'login' %}">Log in</a></li>
-                    {% endif %}
                 </ul>
             </nav>
 
-            <a href="{% url 'request_service' %}" class="btn btn-primary nav-cta">Request a Service</a>
+            <div class="nav-actions">
+                <a href="{% url 'request_service' %}" class="btn nav-cta">Request a Service</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'customer_dashboard' %}" class="nav-login">Dashboard</a>
+                    <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="link-button">Log out</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="nav-login">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+                        Login
+                    </a>
+                {% endif %}
+            </div>
         </div>
     </header>
 
@@ -46,24 +54,46 @@
     <footer class="site-footer">
         <div class="container footer-inner">
             <div class="footer-about">
-                <h4>Basmatech</h4>
-                <p>Reliable electrical installation, repair, and maintenance for homes and businesses.</p>
+                <div class="footer-logo">
+                    <span class="site-logo-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+                    </span>
+                    <strong style="color: #FFFFFF;">Basmatech</strong>
+                </div>
+                <p>Professional electrical services for homes and businesses. Safe. Reliable. Always.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook">f</a>
+                    <a href="#" aria-label="Twitter">t</a>
+                    <a href="#" aria-label="Instagram">i</a>
+                </div>
             </div>
 
             <div class="footer-links">
                 <h4>Quick Links</h4>
                 <ul>
                     <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'about' %}">About</a></li>
                     <li><a href="{% url 'services' %}">Services</a></li>
                     <li><a href="{% url 'projects' %}">Projects</a></li>
                     <li><a href="{% url 'contact' %}">Contact</a></li>
                 </ul>
             </div>
 
+            <div class="footer-links">
+                <h4>Our Services</h4>
+                <ul>
+                    <li><a href="{% url 'services' %}">Electrical Installation</a></li>
+                    <li><a href="{% url 'services' %}">House Wiring &amp; Rewiring</a></li>
+                    <li><a href="{% url 'services' %}">Repairs &amp; Maintenance</a></li>
+                    <li><a href="{% url 'services' %}">Lighting Installation</a></li>
+                </ul>
+            </div>
+
             <div class="footer-contact">
-                <h4>Contact</h4>
+                <h4>Contact Us</h4>
                 <p>Phone: [Business phone]</p>
                 <p>Email: [Business email]</p>
+                <p>Lagos, Nigeria</p>
             </div>
         </div>
 
