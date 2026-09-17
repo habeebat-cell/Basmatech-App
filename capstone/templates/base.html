@@ -19,30 +19,36 @@
                 Basmatech
             </a>
 
-            <nav class="site-nav">
-                <ul>
-                    <li><a href="{% url 'home' %}">Home</a></li>
-                    <li><a href="{% url 'about' %}">About</a></li>
-                    <li><a href="{% url 'services' %}">Services</a></li>
-                    <li><a href="{% url 'projects' %}">Projects</a></li>
-                    <li><a href="{% url 'contact' %}">Contact</a></li>
-                </ul>
-            </nav>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
 
-            <div class="nav-actions">
-                <a href="{% url 'request_service' %}" class="btn nav-cta">Request a Service</a>
-                {% if user.is_authenticated %}
-                    <a href="{% url 'customer_dashboard' %}" class="nav-login">Dashboard</a>
-                    <form method="post" action="{% url 'logout' %}" style="display: inline;">
-                        {% csrf_token %}
-                        <button type="submit" class="link-button">Log out</button>
-                    </form>
-                {% else %}
-                    <a href="{% url 'login' %}" class="nav-login">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
-                        Login
-                    </a>
-                {% endif %}
+            <div class="mobile-menu" id="mobile-menu">
+                <nav class="site-nav">
+                    <ul>
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'about' %}">About</a></li>
+                        <li><a href="{% url 'services' %}">Services</a></li>
+                        <li><a href="{% url 'projects' %}">Projects</a></li>
+                        <li><a href="{% url 'contact' %}">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="nav-actions">
+                    <a href="{% url 'request_service' %}" class="btn nav-cta">Request a Service</a>
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'customer_dashboard' %}" class="nav-login">Dashboard</a>
+                        <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="link-button">Log out</button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="nav-login">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+                            Login
+                        </a>
+                    {% endif %}
+                </div>
             </div>
         </div>
     </header>
@@ -101,6 +107,16 @@
             <p>&copy; {% now "Y" %} Basmatech. All rights reserved.</p>
         </div>
     </footer>
+
+    <script>
+        const navToggle = document.getElementById('nav-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        navToggle.addEventListener('click', function () {
+            const isOpen = mobileMenu.classList.toggle('is-open');
+            navToggle.setAttribute('aria-expanded', isOpen);
+        });
+    </script>
 
 </body>
 </html>
