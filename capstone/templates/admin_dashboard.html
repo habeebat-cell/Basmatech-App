@@ -16,34 +16,74 @@
             <div class="service-card"><h3>{{ completed_count }}</h3><p>Completed</p></div>
         </div>
 
-        <form method="get" class="contact-form">
-            <input type="text" name="q" placeholder="Search by customer username" value="{{ request.GET.q }}">
-            <select name="status">
+        <div class="contact-form">
+            <input type="text" id="live-search" placeholder="Search by customer username">
+            <select id="live-status">
                 <option value="">All Statuses</option>
                 {% for value, label in status_choices %}
-                    <option value="{{ value }}" {% if request.GET.status == value %}selected{% endif %}>{{ label }}</option>
+                    <option value="{{ value }}">{{ label }}</option>
                 {% endfor %}
             </select>
-            <select name="urgency">
+            <select id="live-urgency">
                 <option value="">All Urgency</option>
-                <option value="normal" {% if request.GET.urgency == 'normal' %}selected{% endif %}>Normal</option>
-                <option value="urgent" {% if request.GET.urgency == 'urgent' %}selected{% endif %}>Urgent</option>
+                <option value="normal">Normal</option>
+                <option value="urgent">Urgent</option>
             </select>
-            <button type="submit" class="btn btn-primary">Filter</button>
-        </form>
+        </div>
 
         <h2>Service Requests</h2>
-        {% for req in requests %}
-            <div class="service-card">
-                <h3>{{ req.customer.username }} — {{ req.service.name }}</h3>
-                <span class="badge badge-{{ req.status }}">{{ req.get_status_display }}</span>
-                {% if req.urgency == 'urgent' %}<span class="badge badge-urgent">Urgent</span>{% endif %}
-                <p>Submitted: {{ req.date_created|date:"M d, Y" }}</p>
-                <a href="{% url 'admin_request_detail' req.id %}">Open Request</a>
-            </div>
-        {% empty %}
-            <p>No requests match this filter.</p>
-        {% endfor %}
+        <p id="no-results-message" style="display:none; color: var(--color-text-muted);">No requests match this filter.</p>
+
+        <div id="requests-list">
+            {% for req in requests %}
+                <div class="service-card request-item"
+                     data-customer="{{ req.customer.username|lower }}"
+                     data-status="{{ req.status }}"
+                     data-urgency="{{ req.urgency }}">
+                    <h3>{{ req.customer.username }} — {{ req.service.name }}</h3>
+                    <span class="badge badge-{{ req.status }}">{{ req.get_status_display }}</span>
+                    {% if req.urgency == 'urgent' %}<span class="badge badge-urgent">Urgent</span>{% endif %}
+                    <p>Submitted: {{ req.date_created|date:"M d, Y" }}</p>
+                    <a href="{% url 'admin_request_detail' req.id %}">Open Request</a>
+                </div>
+            {% empty %}
+                <p>No requests yet.</p>
+            {% endfor %}
+        </div>
     </div>
 </section>
+
+<script>
+const searchInput = document.getElementById('live-search');
+const statusSelect = document.getElementById('live-status');
+const urgencySelect = document.getElementById('live-urgency');
+const requestItems = document.querySelectorAll('.request-item');
+const noResultsMessage = document.getElementById('no-results-message');
+
+function applyFilters() {
+    const searchTerm = searchInput.value.trim().toLowerCase();
+    const statusValue = statusSelect.value;
+    const urgencyValue = urgencySelect.value;
+    let visibleCount = 0;
+
+    requestItems.forEach(function (item) {
+        const matchesSearch = !searchTerm || item.dataset.customer.includes(searchTerm);
+        const matchesStatus = !statusValue || item.dataset.status === statusValue;
+        const matchesUrgency = !urgencyValue || item.dataset.urgency === urgencyValue;
+
+        if (matchesSearch && matchesStatus && matchesUrgency) {
+            item.style.display = '';
+            visibleCount++;
+        } else {
+            item.style.display = 'none';
+        }
+    });
+
+    noResultsMessage.style.display = visibleCount === 0 ? 'block' : 'none';
+}
+
+searchInput.addEventListener('input', applyFilters);
+statusSelect.addEventListener('change', applyFilters);
+urgencySelect.addEventListener('change', applyFilters);
+</script>
 {% endblock %}

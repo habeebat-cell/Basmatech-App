@@ -6,11 +6,47 @@
 <section class="section">
     <div class="container">
         <h1>Request a Service</h1>
-        <form method="post" class="contact-form">
+        <div id="form-errors" style="display:none; background:#FCEBEB; color:#590707; padding: var(--space-sm); border-radius: var(--radius); margin-bottom: var(--space-md);"></div>
+
+        <form method="post" class="contact-form" id="request-form" novalidate>
             {% csrf_token %}
             {{ form.as_p }}
             <button type="submit" class="btn btn-primary">Submit Request</button>
         </form>
     </div>
 </section>
+
+<script>
+document.getElementById('request-form').addEventListener('submit', function (event) {
+    const errors = [];
+    const errorBox = document.getElementById('form-errors');
+    const form = event.target;
+
+    const requiredFields = form.querySelectorAll('[required]');
+    requiredFields.forEach(function (field) {
+        if (!field.value.trim()) {
+            errors.push(field.labels && field.labels[0] ? field.labels[0].innerText + ' is required.' : 'A required field is missing.');
+        }
+    });
+
+    const dateField = form.querySelector('input[name="preferred_date"]');
+    if (dateField && dateField.value) {
+        const selectedDate = new Date(dateField.value);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        if (selectedDate < today) {
+            errors.push('Preferred date cannot be in the past.');
+        }
+    }
+
+    if (errors.length > 0) {
+        event.preventDefault();
+        errorBox.innerHTML = errors.map(function (e) { return '<div>' + e + '</div>'; }).join('');
+        errorBox.style.display = 'block';
+        errorBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+        errorBox.style.display = 'none';
+    }
+});
+</script>
 {% endblock %}
