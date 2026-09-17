@@ -6,10 +6,13 @@
 <section class="section">
     <div class="container">
         <h1>Contact Us</h1>
-        <p>Phone: [Business phone]</p>
-        <p>Email: [Business email]</p>
-        <p>Business Hours: [Hours]</p>
-        <p>Service Areas: [Areas served]</p>
+        <p>Phone: {{ site_settings.phone_number|default:"[Business phone]" }}</p>
+        <p>Email: {{ site_settings.email|default:"[Business email]" }}</p>
+        <p>Business Hours: {{ site_settings.business_hours|default:"[Hours]" }}</p>
+        <p>Service Areas: {{ site_settings.service_areas|default:"[Areas served]" }}</p>
+        {% if site_settings.whatsapp_link %}
+            <p><a href="{{ site_settings.whatsapp_link }}" target="_blank">Chat with us on WhatsApp</a></p>
+        {% endif %}
 
         <h2>Send Us a Message</h2>
         <form method="post" class="contact-form">

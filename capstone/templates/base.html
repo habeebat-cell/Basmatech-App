@@ -60,7 +60,7 @@
                     </span>
                     <strong style="color: #FFFFFF;">Basmatech</strong>
                 </div>
-                <p>Professional electrical services for homes and businesses. Safe. Reliable. Always.</p>
+                <p>{{ site_settings.footer_tagline|default:"Professional electrical services for homes and businesses. Safe. Reliable. Always." }}</p>
                 <div class="footer-social">
                     <a href="#" aria-label="Facebook">f</a>
                     <a href="#" aria-label="Twitter">t</a>
@@ -91,9 +91,9 @@
 
             <div class="footer-contact">
                 <h4>Contact Us</h4>
-                <p>Phone: [Business phone]</p>
-                <p>Email: [Business email]</p>
-                <p>Lagos, Nigeria</p>
+                <p>Phone: {{ site_settings.phone_number|default:"[Business phone]" }}</p>
+                <p>Email: {{ site_settings.email|default:"[Business email]" }}</p>
+                <p>{{ site_settings.service_areas|default:"Lagos, Nigeria" }}</p>
             </div>
         </div>
 

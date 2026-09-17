@@ -6,16 +6,16 @@
 <section class="section">
     <div class="container">
         <h1>About Basmatech</h1>
-        <p>Basmatech provides electrical installation, repair, and maintenance services to residential and commercial customers. We are committed to safety, quality workmanship, and clear communication on every job.</p>
+        <p>{{ site_settings.about_bio|default:"Basmatech provides electrical installation, repair, and maintenance services to residential and commercial customers. We are committed to safety, quality workmanship, and clear communication on every job." }}</p>
 
         <h2>Our Mission</h2>
-        <p>To deliver safe, reliable electrical work that our customers can depend on, every time.</p>
+        <p>{{ site_settings.mission_statement|default:"To deliver safe, reliable electrical work that our customers can depend on, every time." }}</p>
 
         <h2>Our Vision</h2>
-        <p>To be a trusted name in electrical services, known for professionalism and quality.</p>
+        <p>{{ site_settings.vision_statement|default:"To be a trusted name in electrical services, known for professionalism and quality." }}</p>
 
         <h2>Areas We Serve</h2>
-        <p>[List towns/areas served here.]</p>
+        <p>{{ site_settings.service_areas|default:"Areas served coming soon." }}</p>
     </div>
 </section>
 {% endblock %}
