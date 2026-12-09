@@ -15,22 +15,41 @@
         {% endif %}
 
         <h2>Send Us a Message</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div style="background:#E8F5E9; color:#1B5E20; padding: var(--space-sm); border-radius: var(--radius); margin-bottom: var(--space-md);">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% if form.errors %}
+            <div style="background:#FCEBEB; color:#590707; padding: var(--space-sm); border-radius: var(--radius); margin-bottom: var(--space-md);">
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <div>{{ field.label }}: {{ error }}</div>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        {% endif %}
+
         <form method="post" class="contact-form">
             {% csrf_token %}
             <label for="full_name">Full Name</label>
-            <input type="text" id="full_name" name="full_name" required>
+            <input type="text" id="full_name" name="full_name" value="{{ form.full_name.value|default:'' }}" maxlength="100" required>
 
             <label for="email">Email Address</label>
-            <input type="email" id="email" name="email" required>
+            <input type="email" id="email" name="email" value="{{ form.email.value|default:'' }}" required>
 
-            <label for="phone">Phone Number</label>
-            <input type="tel" id="phone" name="phone" required>
+            <label for="phone_number">Phone Number</label>
+            <input type="tel" id="phone_number" name="phone_number" value="{{ form.phone_number.value|default:'' }}" maxlength="20" required>
 
             <label for="subject">Subject</label>
-            <input type="text" id="subject" name="subject" required>
+            <input type="text" id="subject" name="subject" value="{{ form.subject.value|default:'' }}" maxlength="150" required>
 
             <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" required></textarea>
+            <textarea id="message" name="message" rows="5" required>{{ form.message.value|default:'' }}</textarea>
 
             <button type="submit" class="btn btn-primary">Send Message</button>
         </form>

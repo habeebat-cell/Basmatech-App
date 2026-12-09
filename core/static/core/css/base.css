@@ -619,3 +619,109 @@ select:focus-visible {
     text-align: center;
   }
 }
+/* ---- Numbered services list with image (process layout) ---- */
+.process-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.process-list {
+  margin: var(--space-lg) 0 var(--space-md);
+  position: relative;
+}
+
+.process-list::before {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 20px;
+  bottom: 20px;
+  width: 2px;
+  background-color: var(--color-bg-alt);
+}
+
+.process-step {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  margin-bottom: var(--space-md);
+  position: relative;
+}
+
+.process-number {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.process-step h4 {
+  margin-bottom: 0.25rem;
+}
+
+.process-step p {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.process-image {
+  width: 100%;
+  border-radius: var(--radius);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .process-inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+}
+/* ---- Steps strip (numbered columns under the hero) ---- */
+.steps-strip {
+  border-top: 1px solid var(--color-bg-alt);
+  padding: var(--space-lg) 0;
+}
+
+.steps-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-lg);
+}
+
+.steps-strip-item {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+}
+
+.steps-strip-number {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  letter-spacing: 0.15em;
+  color: var(--color-text-muted);
+  padding-top: 0.2rem;
+}
+
+.steps-strip-item h4 {
+  font-size: var(--text-base);
+  margin-bottom: 0.25rem;
+}
+
+.steps-strip-item p {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}

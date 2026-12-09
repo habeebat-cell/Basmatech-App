@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Basmatech — Reliable Electrical Services{% endblock %}
+{% block title %}Basmatech | Reliable Electrical Services{% endblock %}
 
 {% block content %}
 
@@ -24,37 +24,21 @@
     </div>
 </section>
 
-<section class="section">
-    <div class="container">
-        <div class="section-heading-row">
-            <div>
-                <span class="section-label">Our Services</span>
-                <h2>Electrical Solutions for Every Need</h2>
-                <p>From simple repairs to complex installations, we've got you covered.</p>
-            </div>
-            <a href="{% url 'services' %}" class="view-all-link">View All Services &rarr;</a>
-        </div>
-
-        <div class="card-grid">
-            {% for service in services %}
-                <div class="service-card">
-                    <span class="icon-circle">
-                        {% if service.icon %}
-                            <img src="{{ service.icon.url }}" alt="{{ service.name }} icon" style="width: 32px; height: 32px; object-fit: contain;">
-                        {% else %}
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-                        {% endif %}
-                    </span>
-                    <h3>{{ service.name }}</h3>
-                    <p>{{ service.description|truncatewords:16 }}</p>
-                    <a href="{% url 'services' %}" class="card-link">Learn More &rarr;</a>
+{% if steps %}
+<section class="steps-strip">
+    <div class="container steps-strip-grid">
+        {% for step in steps %}
+            <div class="steps-strip-item">
+                <span class="steps-strip-number">{{ forloop.counter|stringformat:"02d" }}</span>
+                <div>
+                    <h4>{{ step.title }}</h4>
+                    <p>{{ step.description }}</p>
                 </div>
-            {% empty %}
-                <p>Services are being added soon.</p>
-            {% endfor %}
-        </div>
+            </div>
+        {% endfor %}
     </div>
 </section>
+{% endif %}
 
 <section class="section section-alt">
     <div class="container">
@@ -84,8 +68,41 @@
     </div>
 </section>
 
-{% if featured_projects %}
 <section class="section">
+    <div class="container process-inner">
+        <div>
+            <span class="section-label">Our Services</span>
+            <h2>We provide the best electrical service experience</h2>
+
+            <div class="process-list">
+                {% for service in services %}
+                    <div class="process-step">
+                        <span class="process-number">{{ forloop.counter|stringformat:"02d" }}</span>
+                        <div>
+                            <h4>{{ service.name }}</h4>
+                            <p>{{ service.description|truncatewords:22 }}</p>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p>Services are being added soon.</p>
+                {% endfor %}
+            </div>
+
+            <a href="{% url 'services' %}" class="view-all-link">View All Services &rarr;</a>
+        </div>
+
+        <div>
+            {% if site_settings.services_section_image %}
+                <img src="{{ site_settings.services_section_image.url }}" alt="Basmatech electrical services" class="process-image">
+            {% else %}
+                <div class="hero-image-placeholder process-image">[ Services photo goes here ]</div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% if featured_projects %}
+<section class="section section-alt">
     <div class="container">
         <h2 style="margin-bottom: var(--space-md);">Featured Projects</h2>
         <div class="card-grid">
